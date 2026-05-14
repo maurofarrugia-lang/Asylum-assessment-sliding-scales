@@ -1,0 +1,31 @@
+from app.core.config import get_settings
+
+
+def configured_source_registry() -> list[dict]:
+    settings = get_settings()
+    return [
+        {
+            "name": "ACLED",
+            "purpose": "Conflict and incident database",
+            "configured": bool(settings.acled_api_key),
+            "url": settings.acled_api_url,
+        },
+        {
+            "name": "UCDP",
+            "purpose": "Conflict event dataset",
+            "configured": True,
+            "url": settings.ucdp_api_url,
+        },
+        {
+            "name": "UNHCR Refworld",
+            "purpose": "Country information and legal materials",
+            "configured": True,
+            "url": settings.refworld_base_url,
+        },
+        {
+            "name": "ReliefWeb",
+            "purpose": "Humanitarian and security developments",
+            "configured": True,
+            "url": settings.reliefweb_api_url,
+        },
+    ]
